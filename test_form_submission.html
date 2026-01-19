@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>KYC Form Test</title>
+</head>
+<body>
+    <h1>Test KYC Form Submission</h1>
+    <button onclick="testSubmission()">Test Form Submission</button>
+    <div id="result"></div>
+
+    <script>
+        async function testSubmission() {
+            const resultDiv = document.getElementById('result');
+            resultDiv.innerHTML = 'Testing...';
+            
+            try {
+                const response = await fetch('http://localhost:5001/api/kyc', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        name: 'Test User',
+                        dob: '1990-01-01',
+                        panCard: 'NEWPA1234A',
+                        phoneNumber: '8888888888'
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    resultDiv.innerHTML = '<p style="color: green;">SUCCESS: ' + JSON.stringify(data, null, 2) + '</p>';
+                } else {
+                    resultDiv.innerHTML = '<p style="color: red;">ERROR: ' + JSON.stringify(data, null, 2) + '</p>';
+                }
+            } catch (error) {
+                resultDiv.innerHTML = '<p style="color: red;">NETWORK ERROR: ' + error.message + '</p>';
+                console.error('Full error:', error);
+            }
+        }
+    </script>
+</body>
+</html>

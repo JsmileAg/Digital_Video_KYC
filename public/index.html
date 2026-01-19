@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="description" content="Bank Account Opening - KYC Portal" />
+    <title>Bank KYC Portal</title>
+    <script>
+      // Suppress script errors from CDN and MediaPipe
+      (function() {
+        const originalError = window.onerror;
+        window.onerror = function(msg, url, line, col, error) {
+          // Suppress errors from CDN scripts
+          if (url && (url.includes('cdn.jsdelivr.net') || url.includes('mediapipe') || url.includes('jsdelivr'))) {
+            return true; // Suppress the error
+          }
+          // Call original handler for other errors
+          if (originalError) {
+            return originalError.apply(this, arguments);
+          }
+          return false;
+        };
+        
+        // Also suppress via addEventListener
+        window.addEventListener('error', function(e) {
+          if (e.filename && (e.filename.includes('cdn.jsdelivr.net') || e.filename.includes('mediapipe') || e.filename.includes('jsdelivr'))) {
+            e.preventDefault();
+            e.stopPropagation();
+            return true;
+          }
+        }, true);
+        
+        // Suppress unhandled promise rejections from CDN
+        window.addEventListener('unhandledrejection', function(e) {
+          if (e.reason && (e.reason.toString().includes('cdn') || e.reason.toString().includes('mediapipe'))) {
+            e.preventDefault();
+            return true;
+          }
+        });
+      })();
+    </script>
+  </head>
+  <body>
+    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <div id="root"></div>
+  </body>
+</html>
